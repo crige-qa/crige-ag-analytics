@@ -1,5 +1,6 @@
 import { hashPassword, verifyPassword, signJwt, jwtSecret } from "../lib/auth.js";
 import { json, error } from "../lib/response.js";
+import { crigeIdentity } from "../lib/crige-signin.js";
 
 // POST /auth/setup
 // Creates the very first administrator account. Only works while the admins
@@ -8,6 +9,11 @@ export async function handleSetup(request, env) {
   const existing = await env.DB.prepare("SELECT id FROM admins LIMIT 1").first();
   if (existing) {
     return error("Setup already completed. Use /auth/login instead.", 403);
+  }
+
+  // Crige packaging: only someone signed in with Crige to this App may create the first admin.
+  if (!(await crigeIdentity(request, env.CRIGE_APP_ID))) {
+    return error("Sign in with your Crige account to create the admin account.", 403);
   }
 
   let body;

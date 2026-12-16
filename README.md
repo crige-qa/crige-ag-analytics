@@ -484,3 +484,5 @@ This repository is a copy of https://github.com/al3xg0r/ag-analytics (AG Analyti
 Upstream asks for a `JWT_SECRET` Worker secret to sign dashboard login sessions. A Crige install sets no secrets, so when `JWT_SECRET` is not set the app makes a random key once and keeps it in its own database (`app_settings`, migration `0003_app_settings.sql`). The first person to open the dashboard creates the admin login and password.
 
 Licence: MIT. See the LICENSE file.
+
+On Crige, creating the first admin account needs a valid `CRIGE-Identity` from Crige's sign-in whose audience is exactly `app.<this App's id>`. The App's id is the plain variable `CRIGE_APP_ID` that Crige sets on every Marketplace install. This stops the first visitor from claiming the admin account when Crige sign-in is not in front of the app. After that, the admin signs in with the login and password.
