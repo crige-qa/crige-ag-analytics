@@ -1,0 +1,13 @@
+{
+  "name": "crige-ag-analytics",
+  "main": "src/index.js",
+  "compatibility_date": "2024-09-23",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "ag_analytics_db", "migrations_dir": "migrations" }
+  ],
+  "triggers": { "crons": ["0 3 * * SUN"] },
+  "vars": { "APP_NAME": "AG Analytics", "APP_VERSION": "1.2.1" },
+  "observability": { "enabled": true }
+}
